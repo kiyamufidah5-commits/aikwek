@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aikwek — Teman Mengajar & Ngobrol</title>
+  <!-- Favicon SVG maskot bebek berkacamata -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23ffd3e4'/><circle cx='50' cy='56' r='30' fill='%23f5c842'/><ellipse cx='50' cy='62' rx='10' ry='6' fill='%23f28c28'/><circle cx='39' cy='49' r='7' fill='none' stroke='%236d2542' stroke-width='4'/><circle cx='61' cy='49' r='7' fill='none' stroke='%236d2542' stroke-width='4'/><line x1='46' y1='49' x2='54' y2='49' stroke='%236d2542' stroke-width='3'/><circle cx='39' cy='49' r='2.5' fill='%234a1d33'/><circle cx='61' cy='49' r='2.5' fill='%234a1d33'/></svg>" />
+  <!-- Google Fonts: Bagel Fat One & Figtree -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blush: '#ffe6f0',
+            blush2: '#ffd3e4',
+            pinkpop: '#f08cb4',
+            plum: '#8a3454',
+            plumdark: '#6d2542',
+            ink: '#4a1d33',
+            mustard: '#bfb03c',
+            mustardsoft: '#f5f0c4',
+            cream: '#fffaf0',
+          },
+          fontFamily: {
+            display: ['"Bagel Fat One"', 'system-ui', 'sans-serif'],
+            sans: ['Figtree', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --pink: #f08cb4;
+      --wine: #8a3454;
+      --wine2: #6d2542;
+      --must: #bfb03c;
+      --cream: #fffaf0;
+      --ink: #4a1d33;
+      --gingham: linear-gradient(90deg, rgba(240, 140, 180, 0.36) 50%, transparent 50%),
+        linear-gradient(rgba(240, 140, 180, 0.36) 50%, transparent 50%);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: 'Figtree', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #ffe6f0 0%, #ffd3e4 100%) fixed;
+      min-height: 100vh;
+    }
+
+    .gingham-band {
+      background: #fff var(--gingham);
+      background-size: 16px 16px;
+    }
+
+    .card-shadow {
+      box-shadow: 0 12px 28px -16px rgba(109, 37, 66, 0.42);
+    }
+
+    .btn-pop {
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.2s ease;
+    }
+    .btn-pop:hover { transform: translateY(-2px); }
+    .btn-pop:active { transform: translateY(0px); }
+
+    .nav-active {
+      background-color: var(--wine) !important;
+      color: var(--cream) !important;
+      border-color: var(--wine) !important;
+      box-shadow: 0 8px 18px -10px rgba(109, 37, 66, 0.7);
+    }
+
+    @keyframes floatDuck {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+    .duck-float { animation: floatDuck 3.2s ease-in-out infinite; }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .panel-enter { animation: popIn 0.25s ease-out; }
+
+    :focus-visible { outline: 3px solid var(--must); outline-offset: 2px; }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(255, 230, 240, 0.6); }
+    ::-webkit-scrollbar-thumb { background: rgba(138, 52, 84, 0.35); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(138, 52, 84, 0.55); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .duck-float, .panel-enter { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-mustardsoft selection:text-plumdark">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- SIDEBAR (Desktop) / TOP HEADER (Mobile) -->
+    <aside class="lg:w-72 lg:min-h-screen lg:sticky lg:top-0 lg:self-start bg-cream/90 backdrop-blur border-b-2 lg:border-b-0 lg:border-r-2 border-pinkpop/45 p-4 sm:p-5 flex flex-col gap-4 z-30">
+      <div class="flex items-center justify-between gap-3">
+        <button type="button" onclick="switchRoom('home')" class="flex items-center gap-3 text-left group rounded-2xl p-1 -ml-1">
+          <div class="w-12 h-12 rounded-2xl bg-mustard flex items-center justify-center card-shadow border-2 border-plumdark/20 group-hover:scale-105 transition-transform shrink-0">
+            <svg viewBox="0 0 100 100" class="w-10 h-10" aria-label="Maskot bebek berkacamata Aikwek">
+              <path d="M46 24 C44 13, 52 12, 51 22 C54 14, 61 15, 56 25" fill="#f5c842" stroke="#6d2542" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="50" cy="54" r="30" fill="#ffe156" stroke="#6d2542" stroke-width="4"/>
+              <ellipse cx="30" cy="60" rx="6" ry="3.8" fill="#f08cb4" opacity="0.75"/>
+              <ellipse cx="70" cy="60" rx="6" ry="3.8" fill="#f08cb4" opacity="0.75"/>
+              <circle cx="38" cy="48" r="9.5" fill="rgba(255,250,240,0.68)" stroke="#6d2542" stroke-width="3.8"/>
+              <circle cx="62" cy="48" r="9.5" fill="rgba(255,250,240,0.68)" stroke="#6d2542" stroke-width="3.8"/>
+              <path d="M47.5 48 Q50 45.5 52.5 48" fill="none" stroke="#6d2542" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="28.5" y1="46" x2="21" y2="43" stroke="#6d2542" stroke-width="3.2" stroke-linecap="round"/>
+              <line x1="71.5" y1="46" x2="79" y2="43" stroke="#6d2542" stroke-width="3.2" stroke-linecap="round"/>
+              <circle cx="38.5" cy="48.5" r="3.4" fill="#4a1d33"/>
+              <circle cx="61.5" cy="48.5" r="3.4" fill="#4a1d33"/>
+              <circle cx="37.2" cy="47" r="1.2" fill="#ffffff"/>
+              <circle cx="60.2" cy="47" r="1.2" fill="#ffffff"/>
+              <path d="M40 60 C40 55, 60 55, 60 60 C60 66, 54 69, 50 69 C46 69, 40 66, 40 60 Z" fill="#f58a2c" stroke="#6d2542" stroke-width="3.5"/>
+              <path d="M43 60.5 Q50 63.5 57 60.5" fill="none" stroke="#6d2542" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-display text-3xl leading-none text-plum tracking-wide">Aikwek</h1>
+            <p class="text-[11px] font-semibold text-plumdark mt-0.5">Wali Kelas 3B • Pengajar 3A, 3C, 4C</p>
+          </div>
+        </button>
+
+        <button type="button" onclick="openRandomDiscovery()" class="lg:hidden btn-pop inline-flex items-center gap-1.5 rounded-full bg-mustard text-ink font-bold text-xs px-3.5 py-2 border-2 border-plumdark/20 card-shadow">
+          <span>🎲</span> Acak
+        </button>
+      </div>
+
+      <div class="gingham-band h-3 rounded-full border border-pinkpop/35 hidden lg:block"></div>
+
+      <nav aria-label="Menu Utama" class="flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible pb-1 lg:pb-0 -mx-1 px-1">
+        <button data-tab="home" onclick="switchRoom('home')" class="nav-tab shrink-0 flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-sm font-semibold border-2 border-transparent text-plumdark hover:bg-blush/80 text-left">
+          <span>🏠</span> <span>Beranda</span>
+        </button>
+        <button data-tab="chat" onclick="switchRoom('chat')" class="nav-tab shrink-0 flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-sm font-semibold border-2 border-transparent text-plumdark hover:bg-blush/80 text-left">
+          <span>💬</span> <span>Tanya Aikwek</span>
+        </button>
+        <div class="hidden lg:block pt-2 pb-0.5 px-2 text-[10px] font-bold uppercase tracking-wider text-plum/65">Administrasi Wali Kelas</div>
+        <button data-tab="setup" onclick="switchRoom('setup')" class="nav-tab shrink-0 flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-sm font-semibold border-2 border-transparent text-plumdark hover:bg-blush/80 text-left">
+          <span>⚙️</span> <span>Data Siswa & Mapel</span>
+        </button>
+        <button data-tab="journal" onclick="switchRoom('journal')" class="nav-tab shrink-0 flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-sm font-semibold border-2 border-transparent text-plumdark hover:bg-blush/80 text-left">
+          <span>📖</span> <span>Jurnal Mengajar</span>
+        </button>
+        <button data-tab="attendance" onclick="switchRoom('attendance')" class="nav-tab shrink-0 flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-sm font-semibold border-2 border-transparent text-plumdark hover:bg-blush/80 text-left">
+          <span>🗓️</span> <span>Absensi Siswa</span>
+        </button>
+        <button data-tab="infaq" onclick="switchRoom('infaq')" class="nav-tab shrink-0 flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-sm font-semibold border-2 border-transparent text-plumdark hover:bg-blush/80 text-left">
+          <span>🕌</span> <span>Infaq Jumat</span>
+        </button>
+        <button data-tab="kas" onclick="switchRoom('kas')" class="nav-tab shrink-0 flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-sm font-semibold border-2 border-transparent text-plumdark hover:bg-blush/80 text-left">
+          <span>💰</span> <span>Kas Bulanan</span>
+        </button>
+        <button data-tab="lks" onclick="switchRoom('lks')" class="nav-tab shrink-0 flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-sm font-semibold border-2 border-transparent text-plumdark hover:bg-blush/80 text-left">
+          <span>📚</span> <span>Pembayaran LKS</span>
+        </button>
+        <div class="hidden lg:block pt-2 pb-0.5 px-2 text-[10px] font-bold uppercase tracking-wider text-plum/65">Kreativitas Kelas</div>
+        <button data-tab="games" onclick="switchRoom('games')" class="nav-tab shrink-0 flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-sm font-semibold border-2 border-transparent text-plumdark hover:bg-blush/80 text-left">
+          <span>🎮</span> <span>Games & Cara Ngajar</span>
+        </button>
+      </nav>
+
+      <div class="hidden lg:block mt-auto pt-3 space-y-2">
+        <button type="button" onclick="openRandomDiscovery()" class="btn-pop w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-mustard text-ink font-bold text-sm px-4 py-3 border-2 border-plumdark/20 card-shadow hover:brightness-105">
+          <span>🎲</span> Kwek Acak!
+        </button>
+        <button type="button" onclick="downloadBackupJSON()" class="w-full text-xs font-bold text-plumdark bg-blush/70 hover:bg-blush rounded-xl py-2 border border-pinkpop/50">
+          💾 Backup Data (JSON)
+        </button>
+        <p class="text-[11px] text-center text-ink/60">Semua data tersimpan lokal di browser ini.</p>
+      </div>
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-5xl w-full mx-auto pb-20">
+
+      <!-- 1. BERANDA -->
+      <section id="room-home" class="room-panel panel-enter space-y-6">
+        <div class="relative overflow-hidden rounded-[2rem] bg-cream border-2 border-plum/25 card-shadow p-6 sm:p-8">
+          <div class="flex flex-col-reverse md:flex-row items-center gap-6 md:gap-8">
+            <div class="flex-1 text-center md:text-left">
+              <span class="inline-block px-3.5 py-1 rounded-full bg-blush text-plum font-semibold text-xs mb-3 border border-pinkpop/50">
+                Wali Kelas 3B • Pengajar 3A, 3C, 4C
+              </span>
+              <h2 class="font-display text-3xl sm:text-5xl text-plumdark leading-tight mb-3">
+                Halo! Siap mengajar & eksplorasi?
+              </h2>
+              <p class="text-ink/85 text-sm sm:text-base max-w-xl mx-auto md:mx-0 mb-5">
+                Aikwek menemanimu ngobrol santai sekaligus merapikan administrasi wali kelas: jurnal mengajar, absen siswa, infaq Jumat, kas bulanan, hingga pembayaran LKS.
+              </p>
+              <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5">
+                <button type="button" onclick="switchRoom('chat')" class="btn-pop px-5 py-2.5 rounded-2xl bg-plum text-cream font-display text-lg hover:bg-plumdark card-shadow">
+                  Ngobrol Yuk
+                </button>
+                <button type="button" onclick="switchRoom('games')" class="btn-pop px-4 py-2.5 rounded-2xl bg-mustardsoft text-plumdark font-bold text-sm border-2 border-mustard">
+                  🎮 Games & Cara Ngajar
+                </button>
+                <button type="button" onclick="switchRoom('setup')" class="btn-pop px-4 py-2.5 rounded-2xl bg-blush text-plumdark font-bold text-sm border-2 border-pinkpop/50">
+                  ⚙️ Isi Siswa & Mapel
+                </button>
+              </div>
+            </div>
+
+            <div class="duck-float shrink-0 w-40 h-40 sm:w-48 sm:h-48 rounded-[2.2rem] bg-blush border-2 border-pinkpop/60 flex items-center justify-center relative">
+              <div class="absolute -top-3 -right-2 bg-mustard text-ink font-display text-sm px-3 py-1 rounded-full border-2 border-plumdark/20 rotate-6">
+                Kwek!
+              </div>
+              <svg viewBox="0 0 140 140" class="w-32 h-32 sm:w-40 sm:h-40" aria-label="Ilustrasi bebek berkacamata Aikwek">
+                <ellipse cx="70" cy="118" rx="34" ry="8" fill="#8a3454" opacity="0.14"/>
+                <ellipse cx="70" cy="100" rx="30" ry="18" fill="#ffe156" stroke="#6d2542" stroke-width="4.5"/>
+                <path d="M45 96 C34 94, 34 108, 48 108" fill="#f7d13d" stroke="#6d2542" stroke-width="4" stroke-linecap="round"/>
+                <path d="M95 96 C106 94, 106 108, 92 108" fill="#f7d13d" stroke="#6d2542" stroke-width="4" stroke-linecap="round"/>
+                <path d="M48 86 Q70 96 92 86" fill="none" stroke="#8a3454" stroke-width="7" stroke-linecap="round"/>
+                <path d="M64 30 C61 16, 71 14, 70 27 C75 16, 84 19, 77 31" fill="#ffe156" stroke="#6d2542" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="70" cy="60" r="32" fill="#ffe156" stroke="#6d2542" stroke-width="4.5"/>
+                <ellipse cx="48" cy="68" rx="6.5" ry="4" fill="#f08cb4" opacity="0.8"/>
+                <ellipse cx="92" cy="68" rx="6.5" ry="4" fill="#f08cb4" opacity="0.8"/>
+                <circle cx="56" cy="54" r="11" fill="rgba(255,250,240,0.72)" stroke="#6d2542" stroke-width="4.2"/>
+                <circle cx="84" cy="54" r="11" fill="rgba(255,250,240,0.72)" stroke="#6d2542" stroke-width="4.2"/>
+                <path d="M67 54 Q70 50 73 54" fill="none" stroke="#6d2542" stroke-width="4" stroke-linecap="round"/>
+                <line x1="45" y1="52" x2="38" y2="49" stroke="#6d2542" stroke-width="3.6" stroke-linecap="round"/>
+                <line x1="95" y1="52" x2="102" y2="49" stroke="#6d2542" stroke-width="3.6" stroke-linecap="round"/>
+                <path d="M50 49 Q53 46 56 47" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.9"/>
+                <path d="M78 49 Q81 46 84 47" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.9"/>
+                <circle cx="57" cy="54.5" r="3.8" fill="#4a1d33"/>
+                <circle cx="83" cy="54.5" r="3.8" fill="#4a1d33"/>
+                <circle cx="55.5" cy="52.8" r="1.4" fill="#ffffff"/>
+                <circle cx="81.5" cy="52.8" r="1.4" fill="#ffffff"/>
+                <path d="M58 68 C58 62, 82 62, 82 68 C82 75, 75 79, 70 79 C65 79, 58 75, 58 68 Z" fill="#f58a2c" stroke="#6d2542" stroke-width="4"/>
+                <path d="M62 69 Q70 73 78 69" fill="none" stroke="#6d2542" stroke-width="2.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <button type="button" onclick="switchRoom('setup')" class="btn-pop rounded-2xl bg-cream border-2 border-plum/15 p-4 text-left card-shadow">
+            <p class="text-xs font-semibold text-ink/70">Siswa Kelas 3B</p>
+            <p class="font-display text-3xl text-plum mt-1" id="stat-students">0</p>
+          </button>
+          <button type="button" onclick="switchRoom('journal')" class="btn-pop rounded-2xl bg-cream border-2 border-plum/15 p-4 text-left card-shadow">
+            <p class="text-xs font-semibold text-ink/70">Catatan Jurnal</p>
+            <p class="font-display text-3xl text-plum mt-1" id="stat-journals">0</p>
+          </button>
+          <button type="button" onclick="switchRoom('infaq')" class="btn-pop rounded-2xl bg-cream border-2 border-plum/15 p-4 text-left card-shadow">
+            <p class="text-xs font-semibold text-ink/70">Total Infaq 3B</p>
+            <p class="font-display text-2xl sm:text-3xl text-plum mt-1" id="stat-infaq">Rp0</p>
+          </button>
+          <button type="button" onclick="switchRoom('kas')" class="btn-pop rounded-2xl bg-cream border-2 border-plum/15 p-4 text-left card-shadow">
+            <p class="text-xs font-semibold text-ink/70">Total Kas 3B</p>
+            <p class="font-display text-2xl sm:text-3xl text-plum mt-1" id="stat-kas">Rp0</p>
+          </button>
+        </div>
+
+        <div class="rounded-3xl bg-cream border-2 border-plum/20 p-5 card-shadow space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-display text-xl text-plumdark">Catatan Ide & Kwek Acak</h3>
+              <p class="text-xs text-ink/70">Ide atau prompt yang kamu simpan dari tombol <strong>Kwek Acak!</strong> akan muncul di sini.</p>
+            </div>
+            <button type="button" onclick="openRandomDiscovery()" class="text-xs font-bold px-3 py-1.5 rounded-full bg-mustardsoft text-plumdark border border-mustard hover:bg-mustard/60">
+              + Cari Ide
+            </button>
+          </div>
+          <div id="saved-ideas-list" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- 2. TANYA AIKWEK -->
+      <section id="room-chat" class="room-panel hidden panel-enter">
+        <div class="max-w-3xl mx-auto">
+          <div class="flex items-start justify-between gap-3 mb-4">
+            <div>
+              <h2 class="font-display text-3xl text-plumdark">Tanya Aikwek</h2>
+              <p class="text-sm text-ink/80">Ngobrol santai, cari ide mengajar, atau minta bantuan bikin caption & rangkuman.</p>
+            </div>
+            <button type="button" onclick="clearChatHistory()" class="text-xs font-bold text-plum hover:underline px-3 py-1.5 rounded-full bg-cream/80 border border-plum/20 shrink-0">
+              Bersihkan Chat
+            </button>
+          </div>
+
+          <div id="chat-chips" class="flex flex-wrap gap-2 mb-4"></div>
+          <div id="chat-log" class="flex flex-col gap-3.5 mb-5 min-h-[240px]"></div>
+
+          <div class="gingham-band p-2 rounded-[1.8rem] card-shadow border border-pinkpop/50 sticky bottom-4">
+            <div class="flex gap-2 items-end bg-cream rounded-[1.35rem] pl-4 pr-2 py-2">
+              <textarea id="chat-input" rows="1" placeholder="Ketik pertanyaanmu di sini..." class="flex-1 bg-transparent resize-none outline-none text-ink placeholder:text-plum/45 py-2 min-h-[44px] max-h-[140px]"></textarea>
+              <button id="chat-send" type="button" onclick="sendChat()" class="btn-pop rounded-2xl px-5 py-2.5 bg-plum text-cream font-display text-lg hover:bg-plumdark disabled:opacity-55">
+                Kwek!
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. DATA SISWA & MAPEL -->
+      <section id="room-setup" class="room-panel hidden panel-enter space-y-6">
+        <div>
+          <h2 class="font-display text-3xl text-plumdark">Data Siswa & Mapel</h2>
+          <p class="text-sm text-ink/80">Daftar siswa dipisahkan per kelas agar tidak tercampur. Mapel default sudah disiapkan dan bisa diedit bebas.</p>
+        </div>
+
+        <div id="setup-class-tabs" class="flex flex-wrap gap-2"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="rounded-3xl bg-cream border-2 border-plum/20 p-5 card-shadow space-y-4">
+            <h3 class="font-display text-xl text-plumdark">Siswa Kelas <span id="setup-active-class-label">3B</span> (<span id="student-count-badge">0</span>)</h3>
+
+            <form onsubmit="addSingleStudent(event)" class="flex gap-2">
+              <input id="student-single-input" type="text" placeholder="Nama lengkap siswa..." class="flex-1 rounded-2xl bg-blush/50 border border-plum/20 px-4 py-2 text-sm outline-none focus:border-plum" />
+              <button type="submit" class="btn-pop px-4 py-2 rounded-2xl bg-plum text-cream font-bold text-sm">Tambah</button>
+            </form>
+
+            <div class="space-y-2 pt-2 border-t border-blush2">
+              <label for="student-bulk-input" class="block text-xs font-bold text-plumdark">Atau tambah banyak sekaligus (1 nama per baris):</label>
+              <textarea id="student-bulk-input" rows="3" placeholder="Ahmad Fauzi&#10;Siti Aminah&#10;Budi Santoso" class="w-full rounded-2xl bg-blush/50 border border-plum/20 px-4 py-2.5 text-sm outline-none focus:border-plum"></textarea>
+              <button type="button" onclick="addBulkStudents()" class="btn-pop px-4 py-2 rounded-2xl bg-mustardsoft text-plumdark font-bold text-xs border border-mustard">
+                + Masukkan Semua Baris ke Kelas <span id="setup-bulk-class-label">3B</span>
+              </button>
+            </div>
+
+            <div id="students-list" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
+          </div>
+
+          <div class="rounded-3xl bg-cream border-2 border-plum/20 p-5 card-shadow space-y-4">
+            <div>
+              <h3 class="font-display text-xl text-plumdark">Mapel Kelas <span id="setup-subject-class-label">3B</span> (Opsional)</h3>
+              <p class="text-xs text-ink/70 mt-0.5">Dipakai untuk pilihan cepat di Jurnal Mengajar. Kamu tetap bisa mengetik mapel bebas.</p>
+            </div>
+
+            <form onsubmit="addSubject(event)" class="flex gap-2">
+              <input id="subject-input" type="text" placeholder="Contoh: Bahasa Arab, Matematika..." class="flex-1 rounded-2xl bg-blush/50 border border-plum/20 px-4 py-2 text-sm outline-none focus:border-plum" />
+              <button type="submit" class="btn-pop px-4 py-2 rounded-2xl bg-plum text-cream font-bold text-sm">Tambah</button>
+            </form>
+
+            <div id="subjects-list" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. JURNAL MENGAJAR -->
+      <section id="room-journal" class="room-panel hidden panel-enter space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h2 class="font-display text-3xl text-plumdark">Jurnal Mengajar</h2>
+            <p class="text-sm text-ink/80">Catat materi, jam pelajaran, dan kejadian penting di kelas.</p>
+          </div>
+          <button type="button" onclick="exportJournalsCSV()" class="btn-pop inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-mustard text-ink font-bold text-sm border border-plumdark/20">
+            ⬇️ Export CSV
+          </button>
+        </div>
+
+        <form onsubmit="saveJournal(event)" class="rounded-3xl bg-cream border-2 border-plum/20 p-5 card-shadow space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div>
+              <label for="jr-date" class="block text-xs font-bold text-plumdark mb-1">Tanggal</label>
+              <input id="jr-date" type="date" required class="w-full rounded-2xl bg-blush/50 border border-plum/20 px-3 py-2 text-sm outline-none focus:border-plum" />
+            </div>
+            <div>
+              <label for="jr-hour" class="block text-xs font-bold text-plumdark mb-1">Jam ke-</label>
+              <input id="jr-hour" type="text" placeholder="mis: 1-2" class="w-full rounded-2xl bg-blush/50 border border-plum/20 px-3 py-2 text-sm outline-none focus:border-plum" />
+            </div>
+            <div>
+              <label for="jr-class" class="block text-xs font-bold text-plumdark mb-1">Kelas</label>
+              <select id="jr-class" onchange="renderSubjectsDatalist()" class="w-full rounded-2xl bg-blush/50 border border-plum/20 px-3 py-2 text-sm font-semibold text-plumdark outline-none focus:border-plum">
+                <option value="3B">3B (Wali Kelas)</option>
+                <option value="3A">3A</option>
+                <option value="3C">3C</option>
+                <option value="4C">4C</option>
+              </select>
+            </div>
+            <div>
+              <label for="jr-subject" class="block text-xs font-bold text-plumdark mb-1">Mapel (opsional)</label>
+              <input id="jr-subject" list="subjects-datalist" type="text" placeholder="Pilih / ketik mapel" class="w-full rounded-2xl bg-blush/50 border border-plum/20 px-3 py-2 text-sm outline-none focus:border-plum" />
+              <datalist id="subjects-datalist"></datalist>
+            </div>
+          </div>
+          <div>
+            <label for="jr-topic" class="block text-xs font-bold text-plumdark mb-1">Materi / Bab</label>
+            <input id="jr-topic" type="text" required placeholder="Contoh: Greetings & Introduction" class="w-full rounded-2xl bg-blush/50 border border-plum/20 px-3 py-2 text-sm outline-none focus:border-plum" />
+          </div>
+          <div>
+            <label for="jr-note" class="block text-xs font-bold text-plumdark mb-1">Catatan Kejadian Kelas</label>
+            <textarea id="jr-note" rows="2" placeholder="Siswa aktif, tugas dikumpulkan, kendala, dll..." class="w-full rounded-2xl bg-blush/50 border border-plum/20 px-3 py-2 text-sm outline-none focus:border-plum"></textarea>
+          </div>
+          <div class="flex justify-end">
+            <button type="submit" class="btn-pop px-5 py-2.5 rounded-2xl bg-plum text-cream font-bold text-sm hover:bg-plumdark">Simpan Jurnal</button>
+          </div>
+        </form>
+
+        <div class="flex items-center gap-2">
+          <input id="jr-search" type="text" oninput="renderJournals()" placeholder="Cari materi, mapel, kelas, atau catatan..." class="w-full sm:w-80 rounded-full bg-cream border-2 border-plum/20 px-4 py-2 text-sm outline-none focus:border-plum" />
+        </div>
+
+        <div id="journals-list" class="space-y-3"></div>
+      </section>
+
+      <!-- 5. ABSENSI SISWA -->
+      <section id="room-attendance" class="room-panel hidden panel-enter space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h2 class="font-display text-3xl text-plumdark">Absensi Siswa</h2>
+            <p class="text-sm text-ink/80">Klik status H (Hadir), S (Sakit), I (Izin), atau A (Alfa). Rekap bulanan dihitung otomatis.</p>
+          </div>
+          <button type="button" onclick="exportAttendanceCSV()" class="btn-pop inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-mustard text-ink font-bold text-sm border border-plumdark/20">
+            ⬇️ Export CSV
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="att-tab-daily" onclick="setAttView('daily')" class="nav-active px-4 py-2 rounded-full text-sm font-semibold border-2 border-plum/20">Input Harian</button>
+          <button type="button" id="att-tab-recap" onclick="setAttView('recap')" class="px-4 py-2 rounded-full text-sm font-semibold border-2 border-plum/20 bg-cream text-plumdark">Rekap Bulanan</button>
+        </div>
+
+        <div id="att-daily-view" class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-cream border-2 border-plum/20 p-4 card-shadow">
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="flex items-center gap-2">
+                <label for="att-class" class="text-sm font-bold text-plumdark">Kelas:</label>
+                <select id="att-class" onchange="renderAttendance()" class="rounded-xl bg-blush/50 border border-plum/20 px-3 py-1.5 text-sm font-bold text-plumdark outline-none focus:border-plum">
+                  <option value="3B">3B (Wali Kelas)</option>
+                  <option value="3A">3A</option>
+                  <option value="3C">3C</option>
+                  <option value="4C">4C</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-2">
+                <label for="att-date" class="text-sm font-bold text-plumdark">Tanggal:</label>
+                <input id="att-date" type="date" onchange="renderAttendance()" class="rounded-xl bg-blush/50 border border-plum/20 px-3 py-1.5 text-sm outline-none focus:border-plum" />
+              </div>
+            </div>
+            <button type="button" onclick="markAllPresent()" class="btn-pop px-3.5 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold text-xs">
+              ✓ Set Semua Hadir
+            </button>
+          </div>
+          <div id="att-list" class="space-y-2"></div>
+        </div>
+
+        <div id="att-recap-view" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center gap-3 rounded-2xl bg-cream border-2 border-plum/20 p-4 card-shadow">
+            <div class="flex items-center gap-2">
+              <label for="att-recap-class" class="text-sm font-bold text-plumdark">Kelas:</label>
+              <select id="att-recap-class" onchange="renderAttendanceRecap()" class="rounded-xl bg-blush/50 border border-plum/20 px-3 py-1.5 text-sm font-bold text-plumdark outline-none focus:border-plum">
+                <option value="3B">3B (Wali Kelas)</option>
+                <option value="3A">3A</option>
+                <option value="3C">3C</option>
+                <option value="4C">4C</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="att-month" class="text-sm font-bold text-plumdark">Pilih Bulan:</label>
+              <input id="att-month" type="month" onchange="renderAttendanceRecap()" class="rounded-xl bg-blush/50 border border-plum/20 px-3 py-1.5 text-sm outline-none focus:border-plum" />
+            </div>
+          </div>
+          <div class="overflow-x-auto rounded-3xl bg-cream border-2 border-plum/20 card-shadow">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-blush/70 text-plumdark">
+                <tr>
+                  <th class="px-4 py-3 font-bold">No</th>
+                  <th class="px-4 py-3 font-bold">Nama Siswa</th>
+                  <th class="px-3 py-3 font-bold text-center">H</th>
+                  <th class="px-3 py-3 font-bold text-center">S</th>
+                  <th class="px-3 py-3 font-bold text-center">I</th>
+                  <th class="px-3 py-3 font-bold text-center">A</th>
+                </tr>
+              </thead>
+              <tbody id="att-recap-body" class="divide-y divide-blush2"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. INFAQ JUMAT (Rp2.000) — KHUSUS 3B (28 SLOT) -->
+      <section id="room-infaq" class="room-panel hidden panel-enter space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h2 class="font-display text-3xl text-plumdark">Infaq Jumat — Kelas 3B</h2>
+            <p class="text-sm text-ink/80">Rp2.000 per siswa setiap hari Jumat. Disediakan 28 slot siap centang (nama otomatis mengikuti Data Siswa 3B).</p>
+          </div>
+          <button type="button" onclick="exportInfaqCSV()" class="btn-pop inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-mustard text-ink font-bold text-sm border border-plumdark/20">
+            ⬇️ Export CSV
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="rounded-2xl bg-cream border-2 border-plum/20 p-4 card-shadow flex items-center gap-2">
+            <label for="infaq-date" class="text-xs font-bold text-plumdark shrink-0">Tanggal:</label>
+            <input id="infaq-date" type="date" onchange="renderInfaq()" class="w-full rounded-xl bg-blush/50 border border-plum/20 px-2.5 py-1.5 text-sm outline-none focus:border-plum" />
+          </div>
+          <div class="rounded-2xl bg-cream border-2 border-plum/20 p-4 card-shadow">
+            <p class="text-xs font-semibold text-ink/70">Terkumpul Tanggal Ini</p>
+            <p class="font-display text-2xl text-plum" id="infaq-today-total">Rp0</p>
+          </div>
+          <div class="rounded-2xl bg-mustardsoft/80 border-2 border-mustard p-4 card-shadow">
+            <p class="text-xs font-semibold text-plumdark">Total Saldo Infaq 3B</p>
+            <p class="font-display text-2xl text-plumdark" id="infaq-all-total">Rp0</p>
+          </div>
+        </div>
+
+        <div id="infaq-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+      </section>
+
+      <!-- 7. KAS BULANAN (Rp5.000) — KHUSUS 3B (28 SLOT) -->
+      <section id="room-kas" class="room-panel hidden panel-enter space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h2 class="font-display text-3xl text-plumdark">Kas Bulanan — Kelas 3B</h2>
+            <p class="text-sm text-ink/80">Rp5.000 per siswa setiap bulan. Disediakan 28 slot siap centang (nama otomatis mengikuti Data Siswa 3B).</p>
+          </div>
+          <button type="button" onclick="exportKasCSV()" class="btn-pop inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-mustard text-ink font-bold text-sm border border-plumdark/20">
+            ⬇️ Export CSV
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="rounded-2xl bg-cream border-2 border-plum/20 p-4 card-shadow flex items-center gap-2">
+            <label for="kas-month" class="text-xs font-bold text-plumdark shrink-0">Bulan:</label>
+            <input id="kas-month" type="month" onchange="renderKas()" class="w-full rounded-xl bg-blush/50 border border-plum/20 px-2.5 py-1.5 text-sm outline-none focus:border-plum" />
+          </div>
+          <div class="rounded-2xl bg-cream border-2 border-plum/20 p-4 card-shadow">
+            <p class="text-xs font-semibold text-ink/70">Kas Masuk Bulan Ini</p>
+            <p class="font-display text-2xl text-plum" id="kas-month-total">Rp0</p>
+          </div>
+          <div class="rounded-2xl bg-mustardsoft/80 border-2 border-mustard p-4 card-shadow">
+            <p class="text-xs font-semibold text-plumdark">Total Akumulasi Kas 3B</p>
+            <p class="font-display text-2xl text-plumdark" id="kas-all-total">Rp0</p>
+          </div>
+        </div>
+
+        <div id="kas-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+      </section>
+
+      <!-- 8. PEMBAYARAN LKS -->
+      <section id="room-lks" class="room-panel hidden panel-enter space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h2 class="font-display text-3xl text-plumdark">Pembayaran LKS</h2>
+            <p class="text-sm text-ink/80">Pantau status lunas, cicil, atau belum bayar beserta sisa tagihan tiap siswa.</p>
+          </div>
+          <button type="button" onclick="exportLKSCSV()" class="btn-pop inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-mustard text-ink font-bold text-sm border border-plumdark/20">
+            ⬇️ Export CSV
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <div class="rounded-2xl bg-cream border-2 border-plum/20 p-4 card-shadow flex items-center gap-2">
+            <label for="lks-class" class="text-xs font-bold text-plumdark shrink-0">Kelas:</label>
+            <select id="lks-class" onchange="renderLKS()" class="w-full rounded-xl bg-blush/50 border border-plum/20 px-2.5 py-1.5 text-sm font-bold text-plumdark outline-none focus:border-plum">
+              <option value="3B">3B (Wali)</option>
+              <option value="3A">3A</option>
+              <option value="3C">3C</option>
+              <option value="4C">4C</option>
+            </select>
+          </div>
+          <div class="rounded-2xl bg-cream border-2 border-plum/20 p-4 card-shadow">
+            <label for="lks-price" class="block text-xs font-bold text-plumdark mb-1">Harga LKS Default (Rp)</label>
+            <input id="lks-price" type="number" min="0" step="1000" onchange="updateLKSPrice()" class="w-full rounded-xl bg-blush/50 border border-plum/20 px-3 py-1.5 text-sm font-bold outline-none focus:border-plum" />
+          </div>
+          <div class="rounded-2xl bg-cream border-2 border-plum/20 p-4 card-shadow">
+            <p class="text-xs font-semibold text-ink/70">Total Terkumpul</p>
+            <p class="font-display text-2xl text-plum" id="lks-collected-total">Rp0</p>
+          </div>
+          <div class="rounded-2xl bg-mustardsoft/80 border-2 border-mustard p-4 card-shadow">
+            <p class="text-xs font-semibold text-plumdark">Total Sisa Tagihan</p>
+            <p class="font-display text-2xl text-plumdark" id="lks-remaining-total">Rp0</p>
+          </div>
+        </div>
+
+        <div id="lks-list" class="space-y-2.5"></div>
+      </section>
+
+      <!-- 9. INSPIRASI GAMES & CARA NGAJAR -->
+      <section id="room-games" class="room-panel hidden panel-enter space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h2 class="font-display text-3xl text-plumdark">Inspirasi Games & Cara Ngajar</h2>
+            <p class="text-sm text-ink/80">Variasi harian seru untuk kelas 3A, 3B, 3C, dan 4C biar belajar tidak membosankan.</p>
+          </div>
+          <button type="button" onclick="pickDailyIdeas()" class="btn-pop inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-mustard text-ink font-bold text-sm border-2 border-plumdark/20 card-shadow">
+            🎲 Acak Ide Hari Ini
+          </button>
+        </div>
+
+        <div id="daily-idea-highlight" class="hidden rounded-[2rem] bg-cream border-2 border-plum/30 p-5 card-shadow space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-mustardsoft text-plumdark font-bold text-xs border border-mustard">✨ Rekomendasi Hari Ini</span>
+            <button type="button" onclick="$('#daily-idea-highlight').classList.add('hidden')" class="text-xs font-bold text-plum hover:underline">Tutup</button>
+          </div>
+          <div id="daily-idea-cards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 rounded-2xl bg-cream border-2 border-plum/20 p-4 card-shadow">
+          <div class="flex items-center gap-2">
+            <label for="games-filter-class" class="text-xs font-bold text-plumdark">Kelas:</label>
+            <select id="games-filter-class" onchange="renderGamesIdeas()" class="rounded-xl bg-blush/50 border border-plum/20 px-3 py-1.5 text-sm font-semibold text-plumdark outline-none">
+              <option value="Semua">Semua Kelas</option>
+              <option value="3B">3B</option>
+              <option value="3A">3A</option>
+              <option value="3C">3C</option>
+              <option value="4C">4C</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="games-filter-subject" class="text-xs font-bold text-plumdark">Mapel:</label>
+            <select id="games-filter-subject" onchange="renderGamesIdeas()" class="rounded-xl bg-blush/50 border border-plum/20 px-3 py-1.5 text-sm font-semibold text-plumdark outline-none">
+              <option value="Semua">Semua Mapel</option>
+              <option value="Bahasa Arab">Bahasa Arab</option>
+              <option value="Matematika">Matematika</option>
+              <option value="IPAS">IPAS</option>
+              <option value="Pendidikan Pancasila">Pendidikan Pancasila</option>
+              <option value="Seni Rupa">Seni Rupa</option>
+              <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+              <option value="Umum">Umum</option>
+            </select>
+          </div>
+        </div>
+
+        <form onsubmit="addCustomIdea(event)" class="rounded-3xl bg-cream border-2 border-plum/20 p-5 card-shadow space-y-3">
+          <h3 class="font-display text-xl text-plumdark">+ Tambah Ide Sendiri</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+            <input id="idea-title" type="text" required placeholder="Judul games / metode..." class="lg:col-span-2 rounded-2xl bg-blush/50 border border-plum/20 px-3 py-2 text-sm outline-none focus:border-plum" />
+            <select id="idea-category" class="rounded-2xl bg-blush/50 border border-plum/20 px-3 py-2 text-sm font-semibold text-plumdark outline-none">
+              <option value="Games">Games</option>
+              <option value="Metode">Metode</option>
+            </select>
+            <select id="idea-class" class="rounded-2xl bg-blush/50 border border-plum/20 px-3 py-2 text-sm font-semibold text-plumdark outline-none">
+              <option value="Semua">Semua Kelas</option>
+              <option value="3B">3B</option>
+              <option value="3A">3A</option>
+              <option value="3C">3C</option>
+              <option value="4C">4C</option>
+            </select>
+            <select id="idea-subject" class="rounded-2xl bg-blush/50 border border-plum/20 px-3 py-2 text-sm font-semibold text-plumdark outline-none">
+              <option value="Bahasa Arab">Bahasa Arab</option>
+              <option value="Matematika">Matematika</option>
+              <option value="IPAS">IPAS</option>
+              <option value="Pendidikan Pancasila">Pendidikan Pancasila</option>
+              <option value="Seni Rupa">Seni Rupa</option>
+              <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+              <option value="Umum">Umum</option>
+            </select>
+            <input id="idea-duration" type="text" placeholder="Durasi (mis: 10 menit)" class="rounded-2xl bg-blush/50 border border-plum/20 px-3 py-2 text-sm outline-none focus:border-plum" />
+          </div>
+          <textarea id="idea-steps" rows="2" required placeholder="Langkah singkat permainan atau cara mengajar..." class="w-full rounded-2xl bg-blush/50 border border-plum/20 px-3 py-2 text-sm outline-none focus:border-plum"></textarea>
+          <div class="flex justify-end">
+            <button type="submit" class="btn-pop px-5 py-2 rounded-2xl bg-plum text-cream font-bold text-sm hover:bg-plumdark">Simpan Ide</button>
+          </div>
+        </form>
+
+        <div id="games-ideas-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL KWEK ACAK! -->
+  <div id="random-modal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="random-type">
+    <div class="w-full max-w-md rounded-[2rem] bg-cream border-2 border-plum/30 p-6 card-shadow space-y-4 panel-enter">
+      <div class="flex items-center justify-between">
+        <span id="random-type" class="px-3 py-1 rounded-full bg-mustardsoft text-plumdark font-bold text-xs border border-mustard">Kwek Acak</span>
+        <button type="button" onclick="closeRandomDiscovery()" class="text-sm font-bold text-plum hover:underline">Tutup ✕</button>
+      </div>
+      <p id="random-text" class="text-base text-plumdark font-medium leading-relaxed"></p>
+      <div class="flex flex-wrap gap-2 pt-2">
+        <button type="button" onclick="rollRandomDiscovery()" class="btn-pop flex-1 px-4 py-2.5 rounded-2xl bg-blush text-plumdark font-bold text-sm border border-pinkpop/60">
+          🎲 Acak Lagi
+        </button>
+        <button type="button" onclick="saveRandomToIdeas()" class="btn-pop flex-1 px-4 py-2.5 rounded-2xl bg-plum text-cream font-bold text-sm hover:bg-plumdark">
+          📌 Simpan ke Beranda
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="opacity-0 pointer-events-none fixed bottom-5 right-5 z-50 rounded-2xl bg-plumdark text-cream text-xs font-bold px-4 py-2.5 shadow-lg transition-opacity duration-200"></div>
+
+  <script>
+    // =====================================================
+    // KONFIGURASI & UTILITAS PENYIMPANAN (LOKAL)
+    // =====================================================
+    const $ = (s) => document.querySelector(s);
+    const INFAQ_AMOUNT = 2000;
+    const KAS_AMOUNT = 5000;
+    const CLASS_3B_SLOTS = 28;
+    const CLASSES = [
+      { id: '3B', label: '3B (Wali Kelas)' },
+      { id: '3A', label: '3A' },
+      { id: '3C', label: '3C' },
+      { id: '4C', label: '4C' },
+    ];
+    const DEFAULT_SUBJECTS = {
+      '3B': ['Matematika', 'IPAS', 'Pendidikan Pancasila', 'Seni Rupa', 'Bahasa Indonesia', 'Bahasa Arab'],
+      '3A': ['Bahasa Arab'],
+      '3C': ['Bahasa Arab'],
+      '4C': ['Bahasa Arab'],
+    };
+    const KEYS = {
+      students: 'aikwek_students_v2',
+      subjects: 'aikwek_subjects_v2',
+      journals: 'aikwek_journals_v2',
+      attendance: 'aikwek_attendance_v2',
+      infaq: 'aikwek_infaq_3b_v2',
+      kas: 'aikwek_kas_3b_v2',
+      lks: 'aikwek_lks_v2',
+      lksPrice: 'aikwek_lks_price_v2',
+      chat: 'aikwek_chat_v2',
+      ideas: 'aikwek_ideas_v2',
+      customTeachingIdeas: 'aikwek_custom_teaching_ideas_v2',
+    };
+
+    const load = (k, d) => {
+      try {
+        const v = localStorage.getItem(k);
+        return v ? JSON.parse(v) : d;
+      } catch (_) {
+        return d;
+      }
+    };
+    const save = (k, v) => {
+      try {
+        localStorage.setItem(k, JSON.stringify(v));
+      } catch (_) {}
+    };
+    const esc = (s) => String(s || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    const rupiah = (n) => 'Rp' + Number(n || 0).toLocaleString('id-ID');
+    const todayISO = () => new Date().toISOString().slice(0, 10);
+    const monthISO = () => new Date().toISOString().slice(0, 7);
+
+    let activeSetupClass = '3B';
+    let currentAttView = 'daily';
+
+    function toast(msg) {
+      const el = $('#toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.add('opacity-0'), 1800);
+    }
+
+    function copyText(text, btn) {
+      const done = () => {
+        if (!btn) return;
+        const orig = btn.textContent;
+        btn.textContent = 'Tersalin!';
+        setTimeout(() => (btn.textContent = orig), 1400);
+      };
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done();
+      } catch (_) {
+        toast('Gagal menyalin otomatis.');
+      }
+    }
+
+    function downloadCSV(filename, rows) {
+      const csv = rows.map((r) => r.map((c) => `"${String(c ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      toast('CSV berhasil diunduh!');
+    }
+
+    function downloadBackupJSON() {
+      const payload = {};
+      Object.entries(KEYS).forEach(([k, storageKey]) => {
+        payload[k] = load(storageKey, null);
+      });
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `backup-aikwek-${todayISO()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      toast('Backup JSON berhasil diunduh!');
+    }
+
+    const emptyStudentsBox = () =>
+      `<div class="rounded-2xl bg-cream/80 border border-dashed border-plum/30 p-6 text-center text-sm text-ink/70">
+        Belum ada siswa di kelas ini. Buka menu <strong>Data Siswa & Mapel</strong> untuk menambahkan.
+      </div>`;
+
+    const getStudents = (cls) => (load(KEYS.students, {})[cls] || []);
+    const getSubjects = (cls) => {
+      const all = load(KEYS.subjects, {});
+      return Array.isArray(all[cls]) ? all[cls] : (DEFAULT_SUBJECTS[cls] || []);
+    };
+
+    function switchRoom(tab) {
+      document.querySelectorAll('.room-panel').forEach((p) => p.classList.add('hidden'));
+      const target = $('#room-' + tab);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach((b) => {
+        b.classList.toggle('nav-active', b.dataset.tab === tab);
+      });
+
+      if (tab === 'home') { updateStats(); renderSavedIdeas(); }
+      if (tab === 'setup') renderSetup();
+      if (tab === 'journal') { renderSubjectsDatalist(); renderJournals(); }
+      if (tab === 'attendance') { setAttView(currentAttView); }
+      if (tab === 'infaq') renderInfaq();
+      if (tab === 'kas') renderKas();
+      if (tab === 'lks') renderLKS();
+      if (tab === 'games') renderGamesIdeas();
+    }
+
+    function updateStats() {
+      const students3B = getStudents('3B');
+      const journals = load(KEYS.journals, []);
+      const infaq3B = load(KEYS.infaq, {})['3B'] || {};
+      const kas3B = load(KEYS.kas, {})['3B'] || {};
+      const infaqCount = Object.values(infaq3B).reduce((s, a) => s + (Array.isArray(a) ? a.length : 0), 0);
+      const kasCount = Object.values(kas3B).reduce((s, a) => s + (Array.isArray(a) ? a.length : 0), 0);
+
+      $('#stat-students').textContent = students3B.length;
+      $('#stat-journals').textContent = journals.length;
+      $('#stat-infaq').textContent = rupiah(infaqCount * INFAQ_AMOUNT);
+      $('#stat-kas').textContent = rupiah(kasCount * KAS_AMOUNT);
+    }
+
+    // =====================================================
+    // 3. DATA SISWA & MAPEL
+    // =====================================================
+    function renderSetup() {
+      $('#setup-class-tabs').innerHTML = CLASSES.map(
+        (c) => `<button type="button" onclick="activeSetupClass='${c.id}';renderSetup()" class="px-4 py-2 rounded-full text-xs font-bold border-2 ${
+          activeSetupClass === c.id ? 'nav-active' : 'bg-cream text-plumdark border-plum/20'
+        }">${c.label}</button>`
+      ).join('');
+      $('#setup-active-class-label').textContent = activeSetupClass;
+      $('#setup-bulk-class-label').textContent = activeSetupClass;
+      $('#setup-subject-class-label').textContent = activeSetupClass;
+
+      const students = getStudents(activeSetupClass);
+      $('#student-count-badge').textContent = students.length;
+      $('#students-list').innerHTML = students.length
+        ? students.map((s, i) => `
+            <div class="flex items-center justify-between gap-2 rounded-xl bg-blush/45 border border-pinkpop/30 px-3.5 py-2 text-sm">
+              <span class="font-semibold text-plumdark"><span class="text-ink/50 mr-1.5">${i + 1}.</span>${esc(s.name)}</span>
+              <button type="button" onclick="removeStudent('${s.id}')" class="text-xs font-bold text-rose-700 hover:underline">Hapus</button>
+            </div>`).join('')
+        : `<p class="text-xs text-ink/60 italic">Belum ada siswa di kelas ${activeSetupClass}.</p>`;
+
+      const subjects = getSubjects(activeSetupClass);
+      $('#subjects-list').innerHTML = subjects.length
+        ? subjects.map((sub, i) => `
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-mustardsoft border border-mustard text-xs font-bold text-plumdark">
+              ${esc(sub)}
+              <button type="button" onclick="removeSubject(${i})" class="text-rose-700 hover:text-rose-900">×</button>
+            </span>`).join('')
+        : `<p class="text-xs text-ink/60 italic">Belum ada mapel tersimpan.</p>`;
+    }
+
+    function addSingleStudent(e) {
+      e.preventDefault();
+      const input = $('#student-single-input');
+      const name = (input.value || '').trim();
+      if (!name) return;
+      const all = load(KEYS.students, {});
+      all[activeSetupClass] = [...(all[activeSetupClass] || []), { id: 'st_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name }];
+      save(KEYS.students, all);
+      input.value = '';
+      renderSetup();
+      updateStats();
+      toast(`Siswa ditambahkan ke ${activeSetupClass}!`);
+    }
+
+    function addBulkStudents() {
+      const ta = $('#student-bulk-input');
+      const names = (ta.value || '').split('\n').map((x) => x.trim()).filter(Boolean);
+      if (!names.length) return;
+      const all = load(KEYS.students, {});
+      const curr = all[activeSetupClass] || [];
+      names.forEach((name, idx) => curr.push({ id: 'st_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).slice(2, 5), name }));
+      all[activeSetupClass] = curr;
+      save(KEYS.students, all);
+      ta.value = '';
+      renderSetup();
+      updateStats();
+      toast(`${names.length} siswa ditambahkan ke ${activeSetupClass}!`);
+    }
+
+    function removeStudent(id) {
+      const all = load(KEYS.students, {});
+      all[activeSetupClass] = (all[activeSetupClass] || []).filter((s) => s.id !== id);
+      save(KEYS.students, all);
+      renderSetup();
+      updateStats();
+    }
+
+    function addSubject(e) {
+      e.preventDefault();
+      const input = $('#subject-input');
+      const sub = (input.value || '').trim();
+      if (!sub) return;
+      const all = load(KEYS.subjects, {});
+      const curr = Array.isArray(all[activeSetupClass]) ? all[activeSetupClass] : [...(DEFAULT_SUBJECTS[activeSetupClass] || [])];
+      if (!curr.includes(sub)) curr.push(sub);
+      all[activeSetupClass] = curr;
+      save(KEYS.subjects, all);
+      input.value = '';
+      renderSetup();
+      renderSubjectsDatalist();
+    }
+
+    function removeSubject(idx) {
+      const all = load(KEYS.subjects, {});
+      const curr = [...getSubjects(activeSetupClass)];
+      curr.splice(idx, 1);
+      all[activeSetupClass] = curr;
+      save(KEYS.subjects, all);
+      renderSetup();
+      renderSubjectsDatalist();
+    }
+
+    function renderSubjectsDatalist() {
+      const cls = ($('#jr-class') && $('#jr-class').value) || '3B';
+      const dl = $('#subjects-datalist');
+      if (dl) dl.innerHTML = getSubjects(cls).map((s) => `<option value="${esc(s)}"></option>`).join('');
+    }
+
+    // =====================================================
+    // 4. JURNAL MENGAJAR
+    // =====================================================
+    function saveJournal(e) {
+      e.preventDefault();
+      const journals = load(KEYS.journals, []);
+      journals.unshift({
+        id: 'jr_' + Date.now(),
+        date: $('#jr-date').value || todayISO(),
+        hour: ($('#jr-hour').value || '').trim(),
+        cls: $('#jr-class').value || '3B',
+        subject: ($('#jr-subject').value || '').trim(),
+        topic: ($('#jr-topic').value || '').trim(),
+        note: ($('#jr-note').value || '').trim(),
+      });
+      save(KEYS.journals, journals);
+      $('#jr-hour').value = '';
+      $('#jr-topic').value = '';
+      $('#jr-note').value = '';
+      renderJournals();
+      updateStats();
+      toast('Jurnal mengajar disimpan!');
+    }
+
+    function deleteJournal(id) {
+      save(KEYS.journals, load(KEYS.journals, []).filter((j) => j.id !== id));
+      renderJournals();
+      updateStats();
+    }
+
+    function renderJournals() {
+      const q = (($('#jr-search') && $('#jr-search').value) || '').toLowerCase().trim();
+      const list = load(KEYS.journals, []).filter((j) =>
+        !q || [j.date, j.cls, j.subject, j.topic, j.note].some((x) => String(x || '').toLowerCase().includes(q))
+      );
+      const wrap = $('#journals-list');
+      if (!list.length) {
+        wrap.innerHTML = `<div class="rounded-2xl bg-cream/80 border border-dashed border-plum/30 p-6 text-center text-sm text-ink/70">Belum ada jurnal mengajar yang cocok.</div>`;
+        return;
+      }
+      wrap.innerHTML = list.map((j) => `
+        <article class="rounded-2xl bg-cream border-2 border-plum/15 p-4 card-shadow space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold">
+              <span class="px-2.5 py-0.5 rounded-full bg-blush text-plum">${esc(j.date)}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-plum text-cream">Kelas ${esc(j.cls)}</span>
+              ${j.hour ? `<span class="px-2.5 py-0.5 rounded-full bg-mustardsoft text-plumdark border border-mustard">Jam ${esc(j.hour)}</span>` : ''}
+              ${j.subject ? `<span class="px-2.5 py-0.5 rounded-full bg-cream border border-plum/20 text-plumdark">${esc(j.subject)}</span>` : ''}
+            </div>
+            <button type="button" onclick="deleteJournal('${j.id}')" class="text-xs font-bold text-rose-700 hover:underline">Hapus</button>
+          </div>
+          <h4 class="font-bold text-plumdark">${esc(j.topic)}</h4>
+          ${j.note ? `<p class="text-sm text-ink/80 whitespace-pre-wrap">${esc(j.note)}</p>` : ''}
+        </article>`).join('');
+    }
+
+    function exportJournalsCSV() {
+      const list = load(KEYS.journals, []);
+      if (!list.length) return toast('Belum ada jurnal untuk di-export.');
+      downloadCSV('jurnal-mengajar-aikwek.csv', [
+        ['Tanggal', 'Jam', 'Kelas', 'Mapel', 'Materi', 'Catatan'],
+        ...list.map((j) => [j.date, j.hour, j.cls, j.subject, j.topic, j.note]),
+      ]);
+    }
+
+    // =====================================================
+    // 5. ABSENSI SISWA (MULTI-KELAS)
+    // =====================================================
+    function setAttView(view) {
+      currentAttView = view;
+      $('#att-daily-view').classList.toggle('hidden', view !== 'daily');
+      $('#att-recap-view').classList.toggle('hidden', view !== 'recap');
+      $('#att-tab-daily').classList.toggle('nav-active', view === 'daily');
+      $('#att-tab-recap').classList.toggle('nav-active', view === 'recap');
+      if (view === 'daily') renderAttendance();
+      else renderAttendanceRecap();
+    }
+
+    function setAttStatus(studentId, status) {
+      const cls = $('#att-class').value || '3B';
+      const date = $('#att-date').value || todayISO();
+      const att = load(KEYS.attendance, {});
+      if (!att[cls]) att[cls] = {};
+      if (!att[cls][date]) att[cls][date] = {};
+      att[cls][date][studentId] = status;
+      save(KEYS.attendance, att);
+      renderAttendance();
+    }
+
+    function markAllPresent() {
+      const cls = $('#att-class').value || '3B';
+      const students = getStudents(cls);
+      if (!students.length) return toast(`Belum ada siswa di kelas ${cls}.`);
+      const date = $('#att-date').value || todayISO();
+      const att = load(KEYS.attendance, {});
+      if (!att[cls]) att[cls] = {};
+      if (!att[cls][date]) att[cls][date] = {};
+      students.forEach((s) => (att[cls][date][s.id] = 'H'));
+      save(KEYS.attendance, att);
+      renderAttendance();
+      toast(`Semua siswa ${cls} ditandai Hadir!`);
+    }
+
+    function renderAttendance() {
+      const cls = $('#att-class').value || '3B';
+      const students = getStudents(cls);
+      const wrap = $('#att-list');
+      if (!students.length) { wrap.innerHTML = emptyStudentsBox(); return; }
+      const date = $('#att-date').value || todayISO();
+      const dayData = (load(KEYS.attendance, {})[cls] || {})[date] || {};
+      const opts = [
+        { k: 'H', active: 'bg-emerald-600 text-white border-emerald-600' },
+        { k: 'S', active: 'bg-amber-500 text-white border-amber-500' },
+        { k: 'I', active: 'bg-sky-600 text-white border-sky-600' },
+        { k: 'A', active: 'bg-rose-600 text-white border-rose-600' },
+      ];
+      wrap.innerHTML = students
+        .map(
+          (s, i) => `
+          <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-cream border-2 border-plum/15 px-4 py-3 card-shadow">
+            <span class="text-sm font-semibold text-plumdark"><span class="text-ink/50 mr-2">${i + 1}.</span>${esc(s.name)}</span>
+            <div class="flex gap-1.5">
+              ${opts
+                .map((o) => {
+                  const isSel = dayData[s.id] === o.k;
+                  return `<button type="button" onclick="setAttStatus('${s.id}','${o.k}')" class="w-9 h-9 rounded-xl text-xs font-bold border-2 transition ${
+                    isSel ? o.active : 'bg-blush/40 text-plumdark border-plum/15 hover:bg-blush'
+                  }">${o.k}</button>`;
+                })
+                .join('')}
+            </div>
+          </div>`
+        )
+        .join('');
+    }
+
+    function renderAttendanceRecap() {
+      const cls = $('#att-recap-class').value || '3B';
+      const students = getStudents(cls);
+      const ym = $('#att-month').value || monthISO();
+      const attCls = load(KEYS.attendance, {})[cls] || {};
+      const tbody = $('#att-recap-body');
+      if (!students.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-6 text-center text-ink/60">Belum ada data siswa di kelas ${esc(cls)}.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = students
+        .map((s, i) => {
+          let H = 0, S = 0, I = 0, A = 0;
+          Object.entries(attCls).forEach(([d, map]) => {
+            if (d.startsWith(ym)) {
+              if (map[s.id] === 'H') H++;
+              else if (map[s.id] === 'S') S++;
+              else if (map[s.id] === 'I') I++;
+              else if (map[s.id] === 'A') A++;
+            }
+          });
+          return `
+            <tr class="hover:bg-blush/30">
+              <td class="px-4 py-2.5 text-ink/60">${i + 1}</td>
+              <td class="px-4 py-2.5 font-semibold text-plumdark">${esc(s.name)}</td>
+              <td class="px-3 py-2.5 text-center font-bold text-emerald-700">${H}</td>
+              <td class="px-3 py-2.5 text-center font-bold text-amber-600">${S}</td>
+              <td class="px-3 py-2.5 text-center font-bold text-sky-700">${I}</td>
+              <td class="px-3 py-2.5 text-center font-bold text-rose-700">${A}</td>
+            </tr>`;
+        })
+        .join('');
+    }
+
+    function exportAttendanceCSV() {
+      const cls = $('#att-recap-class').value || $('#att-class').value || '3B';
+      const students = getStudents(cls);
+      if (!students.length) return toast(`Belum ada data siswa di kelas ${cls}.`);
+      const ym = $('#att-month').value || monthISO();
+      const attCls = load(KEYS.attendance, {})[cls] || {};
+      const rows = [['No', 'Kelas', 'Nama Siswa', 'Bulan', 'Hadir (H)', 'Sakit (S)', 'Izin (I)', 'Alfa (A)']];
+      students.forEach((s, i) => {
+        let H = 0, S = 0, I = 0, A = 0;
+        Object.entries(attCls).forEach(([d, map]) => {
+          if (d.startsWith(ym)) {
+            if (map[s.id] === 'H') H++;
+            else if (map[s.id] === 'S') S++;
+            else if (map[s.id] === 'I') I++;
+            else if (map[s.id] === 'A') A++;
+          }
+        });
+        rows.push([i + 1, cls, s.name, ym, H, S, I, A]);
+      });
+      downloadCSV(`rekap-absensi-${cls}-${ym}.csv`, rows);
+    }
+
+    // =====================================================
+    // 6. INFAQ JUMAT (Rp2.000) — KHUSUS 3B (28 SLOT)
+    // =====================================================
+    function get3BSlots() {
+      const students = getStudents('3B');
+      const count = Math.max(CLASS_3B_SLOTS, students.length);
+      return Array.from({ length: count }, (_, idx) => {
+        const s = students[idx];
+        return s
+          ? { key: 'slot_' + (idx + 1), name: s.name, num: idx + 1, filled: true }
+          : { key: 'slot_' + (idx + 1), name: `Siswa ${idx + 1}`, num: idx + 1, filled: false };
+      });
+    }
+
+    function toggleInfaq(slotKey) {
+      const date = $('#infaq-date').value || todayISO();
+      const infaq = load(KEYS.infaq, {});
+      if (!infaq['3B']) infaq['3B'] = {};
+      const set = new Set(infaq['3B'][date] || []);
+      if (set.has(slotKey)) set.delete(slotKey);
+      else set.add(slotKey);
+      infaq['3B'][date] = [...set];
+      save(KEYS.infaq, infaq);
+      renderInfaq();
+      updateStats();
+    }
+
+    function renderInfaq() {
+      const slots = get3BSlots();
+      const date = $('#infaq-date').value || todayISO();
+      const infaqCls = load(KEYS.infaq, {})['3B'] || {};
+      const paidToday = new Set(infaqCls[date] || []);
+      const allCount = Object.values(infaqCls).reduce((sum, arr) => sum + (Array.isArray(arr) ? arr.length : 0), 0);
+
+      $('#infaq-today-total').textContent = rupiah(paidToday.size * INFAQ_AMOUNT);
+      $('#infaq-all-total').textContent = rupiah(allCount * INFAQ_AMOUNT);
+
+      $('#infaq-list').innerHTML = slots.map((s) => {
+        const ok = paidToday.has(s.key);
+        return `
+          <label class="flex items-center justify-between gap-2 cursor-pointer rounded-2xl border-2 px-3 py-2.5 card-shadow transition ${
+            ok ? 'bg-emerald-50 border-emerald-400' : 'bg-cream border-plum/15 hover:bg-blush/40'
+          }">
+            <span class="flex items-center gap-2 min-w-0">
+              <input type="checkbox" ${ok ? 'checked' : ''} onchange="toggleInfaq('${s.key}')" class="w-4 h-4 accent-plum shrink-0" />
+              <span class="text-xs font-semibold truncate ${s.filled ? 'text-plumdark' : 'text-ink/50 italic'}">${s.num}. ${esc(s.name)}</span>
+            </span>
+            <span class="text-[10px] font-bold shrink-0 ${ok ? 'text-emerald-700' : 'text-ink/40'}">${ok ? '✓' : '—'}</span>
+          </label>`;
+      }).join('');
+    }
+
+    function exportInfaqCSV() {
+      const slots = get3BSlots();
+      const date = $('#infaq-date').value || todayISO();
+      const paidToday = new Set((load(KEYS.infaq, {})['3B'] || {})[date] || []);
+      downloadCSV(`infaq-jumat-3B-${date}.csv`, [
+        ['No', 'Kelas', 'Tanggal', 'Nama Siswa', 'Status', 'Nominal (Rp)'],
+        ...slots.map((s) => [s.num, '3B', date, s.name, paidToday.has(s.key) ? 'Lunas' : 'Belum', paidToday.has(s.key) ? INFAQ_AMOUNT : 0]),
+      ]);
+    }
+
+    // =====================================================
+    // 7. KAS BULANAN (Rp5.000) — KHUSUS 3B (28 SLOT)
+    // =====================================================
+    function toggleKas(slotKey) {
+      const ym = $('#kas-month').value || monthISO();
+      const kas = load(KEYS.kas, {});
+      if (!kas['3B']) kas['3B'] = {};
+      const set = new Set(kas['3B'][ym] || []);
+      if (set.has(slotKey)) set.delete(slotKey);
+      else set.add(slotKey);
+      kas['3B'][ym] = [...set];
+      save(KEYS.kas, kas);
+      renderKas();
+      updateStats();
+    }
+
+    function renderKas() {
+      const slots = get3BSlots();
+      const ym = $('#kas-month').value || monthISO();
+      const kasCls = load(KEYS.kas, {})['3B'] || {};
+      const paidMonth = new Set(kasCls[ym] || []);
+      const allCount = Object.values(kasCls).reduce((sum, arr) => sum + (Array.isArray(arr) ? arr.length : 0), 0);
+
+      $('#kas-month-total').textContent = rupiah(paidMonth.size * KAS_AMOUNT);
+      $('#kas-all-total').textContent = rupiah(allCount * KAS_AMOUNT);
+
+      $('#kas-list').innerHTML = slots.map((s) => {
+        const ok = paidMonth.has(s.key);
+        return `
+          <label class="flex items-center justify-between gap-2 cursor-pointer rounded-2xl border-2 px-3 py-2.5 card-shadow transition ${
+            ok ? 'bg-emerald-50 border-emerald-400' : 'bg-cream border-plum/15 hover:bg-blush/40'
+          }">
+            <span class="flex items-center gap-2 min-w-0">
+              <input type="checkbox" ${ok ? 'checked' : ''} onchange="toggleKas('${s.key}')" class="w-4 h-4 accent-plum shrink-0" />
+              <span class="text-xs font-semibold truncate ${s.filled ? 'text-plumdark' : 'text-ink/50 italic'}">${s.num}. ${esc(s.name)}</span>
+            </span>
+            <span class="text-[10px] font-bold shrink-0 ${ok ? 'text-emerald-700' : 'text-ink/40'}">${ok ? '✓' : '—'}</span>
+          </label>`;
+      }).join('');
+    }
+
+    function exportKasCSV() {
+      const slots = get3BSlots();
+      const ym = $('#kas-month').value || monthISO();
+      const paidMonth = new Set((load(KEYS.kas, {})['3B'] || {})[ym] || []);
+      downloadCSV(`kas-bulanan-3B-${ym}.csv`, [
+        ['No', 'Kelas', 'Bulan', 'Nama Siswa', 'Status', 'Nominal (Rp)'],
+        ...slots.map((s) => [s.num, '3B', ym, s.name, paidMonth.has(s.key) ? 'Lunas' : 'Belum', paidMonth.has(s.key) ? KAS_AMOUNT : 0]),
+      ]);
+    }
+
+    // =====================================================
+    // 8. PEMBAYARAN LKS (MULTI-KELAS)
+    // =====================================================
+    function updateLKSPrice() {
+      const val = Math.max(0, Number($('#lks-price').value) || 0);
+      save(KEYS.lksPrice, val);
+      renderLKS();
+      toast('Harga LKS default diperbarui!');
+    }
+
+    function setLKSStatus(studentId, status) {
+      const cls = $('#lks-class').value || '3B';
+      const price = Number(load(KEYS.lksPrice, 15000)) || 0;
+      const lks = load(KEYS.lks, {});
+      if (!lks[cls]) lks[cls] = {};
+      const curr = lks[cls][studentId] || { status: 'Belum', paid: 0 };
+      if (status === 'Lunas') curr.paid = price;
+      else if (status === 'Belum') curr.paid = 0;
+      curr.status = status;
+      lks[cls][studentId] = curr;
+      save(KEYS.lks, lks);
+      renderLKS();
+    }
+
+    function setLKSPaid(studentId, val) {
+      const cls = $('#lks-class').value || '3B';
+      const price = Number(load(KEYS.lksPrice, 15000)) || 0;
+      const paid = Math.max(0, Number(val) || 0);
+      const lks = load(KEYS.lks, {});
+      if (!lks[cls]) lks[cls] = {};
+      let status = 'Belum';
+      if (paid >= price && price > 0) status = 'Lunas';
+      else if (paid > 0) status = 'Cicil';
+      lks[cls][studentId] = { status, paid };
+      save(KEYS.lks, lks);
+      renderLKS();
+    }
+
+    function renderLKS() {
+      const cls = $('#lks-class').value || '3B';
+      const students = getStudents(cls);
+      const price = Number(load(KEYS.lksPrice, 15000)) || 0;
+      $('#lks-price').value = price;
+      const lksCls = load(KEYS.lks, {})[cls] || {};
+
+      let collected = 0;
+      let remaining = 0;
+
+      const wrap = $('#lks-list');
+      if (!students.length) {
+        $('#lks-collected-total').textContent = 'Rp0';
+        $('#lks-remaining-total').textContent = 'Rp0';
+        wrap.innerHTML = emptyStudentsBox();
+        return;
+      }
+
+      wrap.innerHTML = students
+        .map((s, i) => {
+          const rec = lksCls[s.id] || { status: 'Belum', paid: 0 };
+          const sisa = Math.max(0, price - (Number(rec.paid) || 0));
+          collected += Number(rec.paid) || 0;
+          remaining += sisa;
+          return `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-cream border-2 border-plum/15 p-4 card-shadow">
+              <div class="text-sm font-semibold text-plumdark"><span class="text-ink/50 mr-2">${i + 1}.</span>${esc(s.name)}</div>
+              <div class="flex flex-wrap items-center gap-2">
+                <select onchange="setLKSStatus('${s.id}', this.value)" class="rounded-xl bg-blush/60 border border-plum/20 px-2.5 py-1.5 text-xs font-bold text-plumdark outline-none">
+                  <option value="Belum" ${rec.status === 'Belum' ? 'selected' : ''}>Belum</option>
+                  <option value="Cicil" ${rec.status === 'Cicil' ? 'selected' : ''}>Cicil</option>
+                  <option value="Lunas" ${rec.status === 'Lunas' ? 'selected' : ''}>Lunas</option>
+                </select>
+                <input type="number" min="0" step="1000" value="${rec.paid}" onchange="setLKSPaid('${s.id}', this.value)" placeholder="Dibayar" class="w-28 rounded-xl bg-blush/40 border border-plum/20 px-2.5 py-1.5 text-xs font-bold outline-none focus:border-plum" />
+                <span class="text-xs font-bold min-w-[110px] text-right ${sisa === 0 ? 'text-emerald-700' : 'text-rose-700'}">
+                  ${sisa === 0 ? 'Lunas ✓' : 'Sisa ' + rupiah(sisa)}
+                </span>
+              </div>
+            </div>`;
+        })
+        .join('');
+
+      $('#lks-collected-total').textContent = rupiah(collected);
+      $('#lks-remaining-total').textContent = rupiah(remaining);
+    }
+
+    function exportLKSCSV() {
+      const cls = $('#lks-class').value || '3B';
+      const students = getStudents(cls);
+      if (!students.length) return toast(`Belum ada data siswa di kelas ${cls}.`);
+      const price = Number(load(KEYS.lksPrice, 15000)) || 0;
+      const lksCls = load(KEYS.lks, {})[cls] || {};
+      downloadCSV(`pembayaran-lks-${cls}.csv`, [
+        ['No', 'Kelas', 'Nama Siswa', 'Harga LKS', 'Status', 'Sudah Dibayar', 'Sisa Tagihan'],
+        ...students.map((s, i) => {
+          const rec = lksCls[s.id] || { status: 'Belum', paid: 0 };
+          return [i + 1, cls, s.name, price, rec.status, rec.paid, Math.max(0, price - rec.paid)];
+        }),
+      ]);
+    }
+
+    // =====================================================
+    // 9. INSPIRASI GAMES & CARA NGAJAR
+    // =====================================================
+    const DEFAULT_TEACHING_IDEAS = [
+      { id: 'd1', title: 'Tebak Mufrodat Cepat', category: 'Games', cls: 'Semua', subject: 'Bahasa Arab', duration: '10 menit', steps: 'Guru tunjukkan gambar atau gerakan, siswa berlomba mengangkat tangan dan menyebutkan kosakata Arabnya beserta artinya.' },
+      { id: 'd2', title: 'Estafet Kata di Papan', category: 'Games', cls: 'Semua', subject: 'Bahasa Arab', duration: '12 menit', steps: 'Bagi 2–3 tim. Tiap anggota maju bergantian menulis 1 mufrodat sesuai tema (misal benda di kelas) tanpa mengulang kata.' },
+      { id: 'd3', title: 'Kartu Memori Bergambar', category: 'Games', cls: '3A', subject: 'Bahasa Arab', duration: '15 menit', steps: 'Siapkan kartu pasangan gambar dan kata Arab secara tertutup. Siswa membuka 2 kartu untuk mencari pasangan yang cocok.' },
+      { id: 'd4', title: 'Bingo Kosakata Arab', category: 'Games', cls: '4C', subject: 'Bahasa Arab', duration: '15 menit', steps: 'Siswa mengisi kotak 3x3 dengan 9 mufrodat pilihan. Guru sebutkan artinya; siapa yang dapat 3 kotak sejajar teriak "Bingo!".' },
+      { id: 'd5', title: 'Simon Says versi Arab (Al-Amru)', category: 'Games', cls: '3C', subject: 'Bahasa Arab', duration: '8 menit', steps: 'Gunakan perintah Arab sederhana seperti Qif (berdiri), Ijlis (duduk), Iftaḥ (buka). Siswa bergerak hanya jika diawali kata "Al-Amru".' },
+      { id: 'd6', title: 'Tebak Angka / Operasi Estafet', category: 'Games', cls: '3B', subject: 'Matematika', duration: '10 menit', steps: 'Guru tulis soal penjumlahan/perkalian di papan. Setiap tim bergantian menjawab satu angka secara estafet dalam 60 detik.' },
+      { id: 'd7', title: 'Detektif Benda Sekitar', category: 'Games', cls: '3B', subject: 'IPAS', duration: '12 menit', steps: 'Siswa diberi misi menemukan 3 benda di kelas lalu mengelompokkannya berdasarkan sifat atau wujud benda.' },
+      { id: 'd8', title: 'Quiz 4 Pojok', category: 'Games', cls: '3B', subject: 'IPAS', duration: '10 menit', steps: 'Beri label A, B, C, D di 4 sudut kelas. Setelah pertanyaan dibacakan, siswa berjalan ke sudut jawaban yang mereka anggap benar.' },
+      { id: 'd9', title: 'Puzzle Rantai Makanan / Siklus', category: 'Games', cls: '3B', subject: 'IPAS', duration: '15 menit', steps: 'Bagikan potongan kartu urutan siklus atau rantai makanan. Kelompok berlomba menyusunnya menjadi urutan yang tepat.' },
+      { id: 'd10', title: 'Story Chain (Cerita Berantai)', category: 'Games', cls: '3B', subject: 'Bahasa Indonesia', duration: '10 menit', steps: 'Guru memulai 1 kalimat cerita, lalu setiap siswa menambahkan 1 kalimat secara bergantian hingga menjadi cerita utuh yang seru.' },
+      { id: 'd11', title: 'Bermain Peran Musyawarah', category: 'Games', cls: '3B', subject: 'Pendidikan Pancasila', duration: '15 menit', steps: 'Siswa dibagi kelompok untuk mempraktikkan cara mengambil keputusan bersama (misal memilih jadwal piket atau tema kelas).' },
+      { id: 'd12', title: 'Tebak Ekspresi / Gambar 1 Menit', category: 'Games', cls: '3B', subject: 'Seni Rupa', duration: '10 menit', steps: 'Satu siswa menggambar benda di papan dalam 60 detik tanpa bicara, teman-teman lainnya menebak gambar tersebut.' },
+      { id: 'd13', title: 'Pameran Mini Karya', category: 'Games', cls: '3B', subject: 'Seni Rupa', duration: '15 menit', steps: 'Tempel hasil gambar siswa di meja/dinding kelas. Siswa berkeliling melihat karya teman sambil memberi 1 pujian.' },
+      { id: 'd14', title: 'Think-Pair-Share', category: 'Metode', cls: 'Semua', subject: 'Umum', duration: '10 menit', steps: 'Siswa berpikir sendiri 2 menit, berdiskusi dengan teman sebangku 3 menit, lalu beberapa pasangan berbagi ke seluruh kelas.' },
+      { id: 'd15', title: 'Gallery Walk', category: 'Metode', cls: 'Semua', subject: 'Umum', duration: '15 menit', steps: 'Hasil kerja kelompok ditempel di dinding. Setiap kelompok berjalan memutar sambil membaca dan memberi catatan/apresiasi.' },
+      { id: 'd16', title: 'Role Play', category: 'Metode', cls: 'Semua', subject: 'Umum', duration: '15 menit', steps: 'Siswa memerankan situasi sehari-hari (misal perkenalan, jual beli, atau gotong royong) agar materi terasa nyata.' },
+      { id: 'd17', title: 'Belajar di Luar Kelas / Observasi Halaman', category: 'Metode', cls: '3B', subject: 'IPAS', duration: '20 menit', steps: 'Ajak siswa mengamati tumbuhan, cahaya matahari, atau benda di halaman sekolah selama 10 menit lalu kembali mencatat temuan.' },
+      { id: 'd18', title: 'Diskusi Kelompok Kecil', category: 'Metode', cls: 'Semua', subject: 'Umum', duration: '15 menit', steps: 'Bagi siswa 4 orang per kelompok dengan peran jelas (ketua, penulis, pembaca, penyemangat) untuk menyelesaikan satu tantangan.' },
+      { id: 'd19', title: 'Storytelling Interaktif', category: 'Metode', cls: 'Semua', subject: 'Bahasa Indonesia', duration: '12 menit', steps: 'Ceritakan materi dengan intonasi ekspresif dan sesekali berhenti untuk meminta siswa menebak kelanjutan atau menirukan suara.' },
+    ];
+
+    const getAllTeachingIdeas = () => {
+      const custom = load(KEYS.customTeachingIdeas, []);
+      return [...custom, ...DEFAULT_TEACHING_IDEAS];
+    };
+
+    function addCustomIdea(e) {
+      e.preventDefault();
+      const idea = {
+        id: 'c_' + Date.now(),
+        title: $('#idea-title').value.trim(),
+        category: $('#idea-category').value,
+        cls: $('#idea-class').value,
+        subject: $('#idea-subject').value,
+        duration: ($('#idea-duration').value || '').trim() || '10 menit',
+        steps: $('#idea-steps').value.trim(),
+        custom: true,
+      };
+      if (!idea.title || !idea.steps) return;
+      const custom = load(KEYS.customTeachingIdeas, []);
+      custom.unshift(idea);
+      save(KEYS.customTeachingIdeas, custom);
+      $('#idea-title').value = '';
+      $('#idea-duration').value = '';
+      $('#idea-steps').value = '';
+      renderGamesIdeas();
+      toast('Ide baru berhasil disimpan!');
+    }
+
+    function deleteCustomIdea(id) {
+      save(KEYS.customTeachingIdeas, load(KEYS.customTeachingIdeas, []).filter((x) => x.id !== id));
+      renderGamesIdeas();
+      toast('Ide dihapus.');
+    }
+
+    function sendIdeaToJournal(title, subject, cls, steps) {
+      switchRoom('journal');
+      if (CLASSES.some((c) => c.id === cls)) $('#jr-class').value = cls;
+      renderSubjectsDatalist();
+      if (subject && subject !== 'Umum') $('#jr-subject').value = subject;
+      $('#jr-topic').value = title;
+      $('#jr-note').value = `Ide kegiatan: ${steps}`;
+      toast('Ide dikirim ke form Jurnal Mengajar!');
+    }
+
+    function renderIdeaCard(i, isHighlight = false) {
+      const badgeCls = i.category === 'Games'
+        ? 'bg-pinkpop/25 text-plum'
+        : 'bg-mustardsoft text-plumdark border border-mustard';
+      const safeText = `${i.title} (${i.category} - ${i.subject}, ${i.duration}): ${i.steps}`;
+      return `
+        <article class="rounded-3xl ${isHighlight ? 'bg-blush/55 border-2 border-pinkpop/60' : 'bg-cream border-2 border-plum/15'} p-4 card-shadow flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${badgeCls}">${esc(i.category)}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-blush text-plum text-[11px] font-bold">${esc(i.subject)}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-cream border border-plum/20 text-ink/75 text-[11px] font-semibold">Kelas ${esc(i.cls)}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-cream border border-plum/20 text-ink/75 text-[11px] font-semibold">⏱ ${esc(i.duration)}</span>
+              </div>
+              ${i.custom ? `<button type="button" onclick="deleteCustomIdea('${i.id}')" class="text-xs font-bold text-rose-700 hover:underline">Hapus</button>` : ''}
+            </div>
+            <h4 class="font-bold text-base text-plumdark">${esc(i.title)}</h4>
+            <p class="text-sm text-ink/85 leading-relaxed">${esc(i.steps)}</p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" onclick="copyText(${JSON.stringify(safeText).replace(/"/g, '&quot;')}, this)" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-cream border border-plum/20 text-plumdark hover:bg-blush">Salin Ide</button>
+            <button type="button" onclick="sendIdeaToJournal(${JSON.stringify(i.title).replace(/"/g, '&quot;')}, ${JSON.stringify(i.subject).replace(/"/g, '&quot;')}, ${JSON.stringify(i.cls).replace(/"/g, '&quot;')}, ${JSON.stringify(i.steps).replace(/"/g, '&quot;')})" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-plum text-cream hover:bg-plumdark">Simpan ke Jurnal</button>
+          </div>
+        </article>`;
+    }
+
+    function pickDailyIdeas() {
+      const all = getAllTeachingIdeas();
+      const games = all.filter((i) => i.category === 'Games');
+      const methods = all.filter((i) => i.category === 'Metode');
+      const g = games[Math.floor(Math.random() * games.length)] || all[0];
+      const m = methods[Math.floor(Math.random() * methods.length)] || all[1];
+      $('#daily-idea-cards').innerHTML = renderIdeaCard(g, true) + renderIdeaCard(m, true);
+      $('#daily-idea-highlight').classList.remove('hidden');
+    }
+
+    function renderGamesIdeas() {
+      const fCls = $('#games-filter-class').value;
+      const fSub = $('#games-filter-subject').value;
+      const filtered = getAllTeachingIdeas().filter((i) => {
+        const matchCls = fCls === 'Semua' || i.cls === 'Semua' || i.cls === fCls;
+        const matchSub = fSub === 'Semua' || i.subject === fSub;
+        return matchCls && matchSub;
+      });
+      const wrap = $('#games-ideas-list');
+      wrap.innerHTML = filtered.length
+        ? filtered.map((i) => renderIdeaCard(i)).join('')
+        : `<div class="col-span-full text-center rounded-3xl bg-cream/80 border border-dashed border-plum/30 p-7 text-sm text-ink/70">Belum ada ide untuk filter ini. Coba ganti filter atau tambah ide sendiri di atas!</div>`;
+    }
+
+    // =====================================================
+    // 2. TANYA AIKWEK
+    // =====================================================
+    const CHAT_IDEAS = [
+      'Jelaskan fotosintesis untuk anak kelas 3',
+      'Ide games seru Bahasa Arab untuk kelas 3',
+      'Buatkan caption TikTok jualan jilbab',
+      'Apa beda fiil madhi dan mudhari?',
+    ];
+
+    const OFFLINE_REPLIES = [
+      'Kwek! Ide bagus banget nih. Coba mulai dengan pertanyaan pemantik yang dekat sama keseharian anak-anak, lalu lanjut aktivitas singkat 5 menit biar mereka makin fokus!',
+      'Kalau untuk anak kelas 3, materi paling cepat nempel kalau dibarengi gerakan atau tebak-tebakan berpasangan. Mau kubantu susun langkah singkatnya?',
+      'Sip! Kamu bisa langsung catat hasilnya di menu Jurnal Mengajar supaya tidak lupa waktu rekap nanti ya.',
+      'Kwek~ Mode offline lagi aktif nih, jadi aku kasih jawaban santai dulu. Kalau butuh ide aktivitas kelas, coba klik tombol Kwek Acak! atau buka menu Games & Cara Ngajar ya.',
+    ];
+
+    function initChat() {
+      const chips = $('#chat-chips');
+      if (chips) {
+        chips.innerHTML = CHAT_IDEAS.map(
+          (i) => `<button type="button" class="rounded-full px-3.5 py-1.5 text-xs font-semibold bg-cream/90 border border-plum/20 text-plumdark hover:bg-white transition">${esc(i)}</button>`
+        ).join('');
+        chips.querySelectorAll('button').forEach((b) => {
+          b.onclick = () => {
+            $('#chat-input').value = b.textContent;
+            sendChat();
+          };
+        });
+      }
+
+      const input = $('#chat-input');
+      if (input) {
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            sendChat();
+          }
+        });
+      }
+
+      renderChatLog();
+    }
+
+    function renderChatLog() {
+      const log = $('#chat-log');
+      if (!log) return;
+      const history = load(KEYS.chat, []);
+      if (!history.length) {
+        log.innerHTML = `<div class="rounded-3xl bg-cream/80 border-2 border-dashed border-plum/25 p-6 text-center text-sm text-ink/75">
+          Halo! Ketik pertanyaanmu di bawah atau pilih salah satu ide di atas untuk mulai ngobrol dengan Aikwek. 🐥
+        </div>`;
+        return;
+      }
+      log.innerHTML = history
+        .map((m) => {
+          if (m.role === 'user') {
+            return `
+              <div class="flex justify-end">
+                <div class="max-w-[85%] rounded-3xl rounded-br-md bg-plum text-cream px-4 py-2.5 text-sm shadow-sm whitespace-pre-wrap">${esc(m.text)}</div>
+              </div>`;
+          }
+          return `
+            <div class="flex items-end gap-2.5">
+              <div class="w-9 h-9 rounded-full bg-mustard flex items-center justify-center text-lg shrink-0 border border-plumdark/20">🐥</div>
+              <div class="max-w-[85%] rounded-3xl rounded-bl-md bg-cream border-2 border-plum/25 px-4 py-2.5 text-sm text-ink shadow-sm whitespace-pre-wrap">${esc(m.text)}</div>
+            </div>`;
+        })
+        .join('');
+    }
+
+    function sendChat() {
+      const input = $('#chat-input');
+      const text = (input.value || '').trim();
+      if (!text) return;
+
+      const history = load(KEYS.chat, []);
+      history.push({ role: 'user', text });
+      input.value = '';
+      save(KEYS.chat, history);
+      renderChatLog();
+
+      const btn = $('#chat-send');
+      if (btn) btn.disabled = true;
+
+      setTimeout(() => {
+        const reply = OFFLINE_REPLIES[Math.floor(Math.random() * OFFLINE_REPLIES.length)];
+        history.push({ role: 'bot', text: reply });
+        save(KEYS.chat, history);
+        renderChatLog();
+        if (btn) btn.disabled = false;
+        const log = $('#chat-log');
+        if (log && log.lastElementChild) {
+          log.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'end' });
+        }
+      }, 450);
+    }
+
+    function clearChatHistory() {
+      save(KEYS.chat, []);
+      renderChatLog();
+      toast('Riwayat chat dibersihkan.');
+    }
+
+    // =====================================================
+    // RANDOM DISCOVERY ("KWEK ACAK!") & CATATAN IDE
+    // =====================================================
+    const RANDOM_DISCOVERIES = [
+      { type: 'Ice Breaking', text: 'Tepuk Semangat 3x lalu minta siswa menyebutkan 1 kata Bahasa Arab atau benda di sekitar meja mereka!' },
+      { type: 'Fakta Seru', text: 'Bebek tidak menghasilkan suara gema? Ternyata itu mitos! Suara kwek tetap bergema, hanya saja pelan dan tertutup suara lain.' },
+      { type: 'Tantangan Kelas', text: 'Beri waktu 2 menit: siapa kelompok yang paling rapi mejanya akan dapat bintang atau stiker apresiasi hari ini.' },
+      { type: 'Prompt Kreatif', text: 'Minta siswa menggambar "hewan impian" dengan 3 warna saja lalu ceritakan namanya dalam 2 kalimat.' },
+      { type: 'Refleksi Singkat', text: 'Sebelum pulang, tanya: "Satu hal seru apa yang kamu pelajari hari ini?" Cukup 3 siswa bergantian tiap hari.' },
+      { type: 'Pengingat Manis', text: 'Jangan lupa minum air putih dan tarik napas sebentar di sela jam mengajar. Kamu sudah melakukan yang terbaik hari ini! 💗' },
+    ];
+
+    let currentRandom = null;
+
+    function openRandomDiscovery() {
+      $('#random-modal').classList.remove('hidden');
+      rollRandomDiscovery();
+    }
+
+    function closeRandomDiscovery() {
+      $('#random-modal').classList.add('hidden');
+    }
+
+    function rollRandomDiscovery() {
+      const pick = RANDOM_DISCOVERIES[Math.floor(Math.random() * RANDOM_DISCOVERIES.length)];
+      currentRandom = pick;
+      $('#random-type').textContent = pick.type;
+      $('#random-text').textContent = pick.text;
+    }
+
+    function saveRandomToIdeas() {
+      if (!currentRandom) return;
+      const list = load(KEYS.ideas, []);
+      list.unshift({
+        id: 'id_' + Date.now(),
+        type: currentRandom.type,
+        text: currentRandom.text,
+        date: todayISO(),
+      });
+      save(KEYS.ideas, list);
+      renderSavedIdeas();
+      toast('Ide disimpan ke Beranda!');
+    }
+
+    function deleteSavedIdea(id) {
+      save(KEYS.ideas, load(KEYS.ideas, []).filter((x) => x.id !== id));
+      renderSavedIdeas();
+      toast('Catatan ide dihapus.');
+    }
+
+    function renderSavedIdeas() {
+      const wrap = $('#saved-ideas-list');
+      if (!wrap) return;
+      const list = load(KEYS.ideas, []);
+      if (!list.length) {
+        wrap.innerHTML = `<p class="text-xs text-ink/60 italic">Belum ada ide yang disimpan. Coba klik tombol <strong>+ Cari Ide</strong> di atas!</p>`;
+        return;
+      }
+      wrap.innerHTML = list
+        .map(
+          (i) => `
+          <div class="flex items-start justify-between gap-3 rounded-2xl bg-blush/45 border border-pinkpop/30 px-4 py-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-full bg-mustardsoft text-plumdark font-bold text-[10px] border border-mustard">${esc(i.type)}</span>
+                <span class="text-[10px] text-ink/55">${esc(i.date || '')}</span>
+              </div>
+              <p class="text-sm text-plumdark font-medium">${esc(i.text)}</p>
+            </div>
+            <button type="button" onclick="deleteSavedIdea('${i.id}')" class="text-xs font-bold text-rose-700 hover:underline shrink-0">Hapus</button>
+          </div>`
+        )
+        .join('');
+    }
+
+    // =====================================================
+    // INISIALISASI
+    // =====================================================
+    function init() {
+      $('#jr-date').value = todayISO();
+      $('#att-date').value = todayISO();
+      $('#att-month').value = monthISO();
+      $('#infaq-date').value = todayISO();
+      $('#kas-month').value = monthISO();
+      initChat();
+      renderSubjectsDatalist();
+      updateStats();
+      renderSavedIdeas();
+      switchRoom('home');
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
